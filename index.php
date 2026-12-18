@@ -33,7 +33,7 @@ function e($teksti) {
     <nav class="nav">
         <a href="index.php" class="active">Kryefaqja</a>
         <a href="#librat">Librat</a>
-        <a href="#rreth-nesh">Rreth nesh</a>
+        <a href="rrethnesh">Rreth nesh</a>
         <a href="#kontakti">Kontakti</a>
     </nav>
 
