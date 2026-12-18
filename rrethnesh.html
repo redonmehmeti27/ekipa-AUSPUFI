@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rreth Nesh | Biblioteka</title>
+
+    <style>
+        :root {
+            --navy: #0b2345;
+            --navy-light: #173b66;
+            --white: #ffffff;
+            --background: #f4f7fb;
+            --text: #142a4d;
+            --muted: #64748b;
+            --border: #e0e7f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+        .header {
+            min-height: 80px;
+            padding: 16px 7%;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .nav {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: #e5edf8;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav .active {
+            color: white;
+            border-bottom: 2px solid white;
+        }
+
+        .login-btn {
+            color: white;
+            border: 1px solid #b7c8df;
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .login-btn:hover {
+            background: var(--navy-light);
+        }
+
+        /* HERO */
+        .hero {
+            background: var(--navy);
+            color: white;
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: #b9cee8;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 5vw, 58px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #e0e9f5;
+            font-size: 17px;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 70px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-image {
+            min-height: 350px;
+            border-radius: 12px;
+            background:
+                url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85")
+                center / cover no-repeat;
+            box-shadow: 0 10px 30px rgba(11,35,69,.15);
+        }
+
+        .about-content h2 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            margin: 12px 0 18px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .about-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 23px;
+            border-radius: 30px;
+            background: var(--navy);
+            color: white;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .about-btn:hover {
+            background: var(--navy-light);
+            transform: translateY(-3px);
+        }
+
+        /* MISIONI DHE VIZIONI */
+        .mission-section {
+            background: var(--background);
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            margin-bottom: 35px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .mission-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: .3s;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(11,35,69,.10);
+        }
+
+        .mission-icon {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            background: var(--navy);
+            color: white;
+            border-radius: 50%;
+            font-size: 28px;
+        }
+
+        .mission-card h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .mission-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* VLERAT */
+        .values {
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .value-card {
+            padding: 25px 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .value-card span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .value-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .value-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 35px 20px;
+            text-align: center;
+            background: var(--navy);
+            color: white;
+        }
+
+        .footer-logo {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .footer p {
+            margin-top: 8px;
+            color: #d4dfed;
+            font-size: 14px;
+        }
+
+        .copyright {
+            margin-top: 20px !important;
+            color: #aebed3 !important;
+            font-size: 12px !important;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 300px;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* TELEFON */
+        @media (max-width: 650px) {
+            .header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .logo {
+                width: 100%;
+            }
+
+            .nav {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .login-btn {
+                display: none;
+            }
+
+            .hero {
+                padding: 50px 6%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .about {
+                padding: 45px 6%;
+                gap: 30px;
+            }
+
+            .about-content h2 {
+                font-size: 29px;
+            }
+
+            .mission-section,
+            .values {
+                padding: 45px 5%;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.php" class="logo">
+            ▤ Biblioteka
+        </a>
+
+        <nav class="nav">
+            <a href="index.php">Kryefaqja</a>
+            <a href="index.php#librat">Librat</a>
+            <a href="rreth-nesh.html" class="active">Rreth nesh</a>
+            <a href="index.php#kontakti">Kontakti</a>
+        </nav>
+
+        <a href="index.php#librat" class="login-btn">
+            Eksploro librat
+        </a>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <span class="eyebrow">MËSONI MË SHUMË PËR NE</span>
+
+        <h1>Rreth Bibliotekës</h1>
+
+        <p>
+            Ne besojmë se çdo libër përmban një botë të re.
+            Misioni ynë është ta bëjmë dijen dhe leximin
+            pjesë të përditshmërisë së secilit.
+        </p>
+
+    </section>
+
+    <!-- RRETH NESH -->
+    <section class="about">
+
+        <div class="about-image"></div>
+
+        <div class="about-content">
+
+            <span class="eyebrow" style="color:#173b66;">
+                KUSH JEMI NE?
+            </span>
+
+            <h2>Një vend ku dija nuk ka kufij</h2>
+
+            <p>
+                Biblioteka jonë është një hapësirë e krijuar
+                për të gjithë ata që duan të lexojnë, të mësojnë
+                dhe të zbulojnë gjëra të reja.
+            </p>
+
+            <p>
+                Ne ofrojmë një koleksion të pasur librash nga
+                kategori të ndryshme, duke përfshirë letërsinë,
+                shkencën, historinë, teknologjinë dhe shumë fusha
+                të tjera.
+            </p>
+
+            <p>
+                Qëllimi ynë është të frymëzojmë njerëzit për
+                lexim dhe të krijojmë një ambient ku çdo lexues
+                mund të gjejë librin e duhur.
+            </p>
+
+            <a href="index.php#librat" class="about-btn">
+                Shiko librat →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- MISIONI DHE VIZIONI -->
+    <section class="mission-section">
+
+        <h2 class="section-title">
+            Misioni dhe Vizioni ynë
+        </h2>
+
+        <div class="mission-grid">
+
+            <div class="mission-card">
+
+                <div class="mission-icon">🎯</div>
+
+                <h3>Misioni ynë</h3>
+
+                <p>
+                    Të promovojmë kulturën e leximit dhe të
+                    mundësojmë qasje sa më të lehtë në libra
+                    dhe informacione për të gjithë lexuesit.
+                    Synojmë të zhvillojmë dashurinë për dijen
+                    dhe të mësuarit gjatë gjithë jetës.
+                </p>
+
+            </div>
+
+            <div class="mission-card">
+
+                <div class="mission-icon">🌍</div>
+
+                <h3>Vizioni ynë</h3>
+
+                <p>
+                    Të bëhemi një bibliotekë moderne dhe
+                    e dashur për të gjithë, ku çdo person
+                    mund të zbulojë ide të reja, të zhvillojë
+                    aftësitë e tij dhe të ndërtojë një të
+                    ardhme më të mirë përmes dijes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- VLERAT -->
+    <section class="values">
+
+        <h2 class="section-title">
+            Vlerat tona
+        </h2>
+
+        <div class="values-grid">
+
+            <div class="value-card">
+                <span>📚</span>
+                <h3>Dija</h3>
+                <p>Besojmë se dija është çelësi i suksesit.</p>
+            </div>
+
+            <div class="value-card">
+                <span>🤝</span>
+                <h3>Bashkëpunimi</h3>
+                <p>Inkurajojmë ndarjen e ideve dhe përvojave.</p>
+            </div>
+
+            <div class="value-card">
+                <span>💡</span>
+                <h3>Kreativiteti</h3>
+                <p>Frymëzojmë mendimin dhe idetë e reja.</p>
+            </div>
+
+            <div class="value-card">
+                <span>❤️</span>
+                <h3>Dashuria për leximin</h3>
+                <p>Promovojmë leximin si pjesë të jetës.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="index.php" class="footer-logo">
+            ▤ Biblioteka
+        </a>
+
+        <p>
+            Një botë e tërë njohurish, në çdo libër.
+        </p>
+
+        <p class="copyright">
+            &copy; 2026 Biblioteka.
+            Të gjitha të drejtat e rezervuara.
+        </p>
+
+    </footer>
+
+</body>
+</html>
